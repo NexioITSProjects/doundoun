@@ -271,7 +271,7 @@ $('f').onsubmit=async e=>{e.preventDefault();const u=$('u').value.trim().toLower
 $('out').onclick=()=>{try{sessionStorage.removeItem('dd_in')}catch{}location.reload()};
 /* state */
 const LO=200000,HI=300000,KEYS=['fuel','lit','cv','box','type','brand'],blank=()=>({min:LO,max:HI,fuel:[],lit:[],cv:[],box:[],type:[],brand:[],hmin:'',hmax:'',q:'',sort:'price',view:'g'});
-let S={...blank(),...store.get('f',{})},cmp=store.get('c',[]).filter(i=>byId.has(i)).slice(0,4),chosen={},raf;
+let S={...blank(),min:230000,max:260000,...store.get('f2',{})},cmp=store.get('c',[]).filter(i=>byId.has(i)).slice(0,4),chosen={},raf;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');CARS.forEach(c=>c.s=norm(name(c)+' '+c.ver));
 function hit(c,skip){if(skip!='price'&&(c.price<S.min||c.price>S.max))return false;
  for(const k of KEYS)if(k!=skip&&S[k].length&&S[k].length<V[k].length&&!S[k].includes(c[k]))return false;
@@ -323,7 +323,7 @@ function render(){
  const pos=v=>(v-LO)/(HI-LO);$('fill').style.cssText=`left:calc(14px + ${pos(S.min)}*(100% - 28px));width:calc(${pos(S.max)-pos(S.min)}*(100% - 28px))`;
  $('rmin').value=S.min;$('rmax').value=S.max;$('rmin').style.zIndex=S.min>LO+(HI-LO)/2?3:1;$('rmax').style.zIndex=2;$('nmin').value=dh(S.min);$('nmax').value=dh(S.max);
  $$('.chip',$('quick')).forEach((b,i)=>b.setAttribute('aria-pressed',Q[i][0]==S.min&&Q[i][1]==S.max));
- for(const x of['hmin','hmax','q'])if($(x).value!==S[x])$(x).value=S[x];$('sort').value=S.sort;$('vg').setAttribute('aria-pressed',S.view=='g');$('vt').setAttribute('aria-pressed',S.view=='t');store.set('f',S)}
+ for(const x of['hmin','hmax','q'])if($(x).value!==S[x])$(x).value=S[x];$('sort').value=S.sort;$('vg').setAttribute('aria-pressed',S.view=='g');$('vt').setAttribute('aria-pressed',S.view=='t');store.set('f2',S)}
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(q('[data-clear]'))return clear();
  if(b=q('[data-t]')){const t=b.dataset.t,v=b.dataset.v;if(t=='price'){S.min=LO;S.max=HI}else if(t=='ch')S.hmin=S.hmax='';else if(t=='q')S.q='';else if(v=='*')S[t]=[];else S[t]=S[t].filter(x=>String(x)!=v);return render()}
